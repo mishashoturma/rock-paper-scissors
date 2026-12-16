@@ -2,6 +2,9 @@ const rock = "Rock";
 const paper = "Paper";
 const scissors = "Scissors";
 
+let humanScore = 0
+let computerScore = 0
+
 
 function getComputerChoice() {
     const value = Math.floor(Math.random() * 3);
