@@ -2,10 +2,6 @@ const rock = "Rock";
 const paper = "Paper";
 const scissors = "Scissors";
 
-let humanScore = 0
-let computerScore = 0
-
-
 function getComputerChoice() {
     const value = Math.floor(Math.random() * 3);
     if ( value === 0 ) {
@@ -19,38 +15,52 @@ function getComputerChoice() {
 
 function getHumanChoice() {
     const choice = prompt("Write your choice").toLowerCase()
-    if (choice === "paper") {
+    if (choice === paper.toLowerCase()) {
         return paper;
-    } else if (choice === 'rock') {
+    } else if (choice === rock.toLowerCase()) {
         return rock;
     } else {
         return scissors;
     }
 }
 
-function playRound(humanChoice, computerChoiсe) {
-    if (humanChoice === computerChoiсe) {
+function playGame() {
+    let humanScore = 0;
+    let computerScore = 0;
+
+    function playRound(humanChoice, computerChoice) {
+        if (humanChoice === computerChoice) {
+            console.log("It's a tie!");
+
+        } else if (
+            (humanChoice === rock && computerChoice === scissors) ||
+            (humanChoice === paper && computerChoice === rock) ||
+            (humanChoice === scissors && computerChoice === paper)
+        ) {
+            humanScore += 1;
+
+            const verb = humanChoice === scissors ? "beat" : "beats";
+            console.log(`You win! ${humanChoice} ${verb} ${computerChoice}.`);
+
+        } else {
+            computerScore += 1;
+
+            const verb = computerChoice === scissors ? "beat" : "beats";
+            console.log(`You lose! ${computerChoice} ${verb} ${humanChoice}.`);
+        }
+    }
+
+    for ( let i = 0; i < 5; i++) {
+        playRound(getHumanChoice(), getComputerChoice());
+    }
+
+    if (humanScore === computerScore) {
         console.log("It's a tie!");
-
-    } else if (
-        (humanChoice === "Rock" && computerChoiсe === "Scissors") ||
-        (humanChoice === "Paper" && computerChoiсe === "Rock") ||
-        (humanChoice === "Scissors" && computerChoiсe === "Paper")
-    ) {
-        humanScore += 1;
-
-        const verb = humanChoice === "Scissors" ? "beat" : "beats";
-        console.log(`You win! ${humanChoice} ${verb} ${computerChoiсe}.`);
-
+    } else if (humanScore > computerScore) {
+        console.log("Congrats! You win.");
     } else {
-        computerScore += 1;
-
-        const verb = computerChoiсe === "Scissors" ? "beat" : "beats";
-        console.log(`You lose! ${computerChoiсe} ${verb} ${humanChoice}.`);
+        console.log("Sorry! You lose.");
     }
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-
-playRound(humanSelection, computerSelection);
+playGame();
